@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MALAYSIA INV Tax Data</title>
+
+    <!-- Import the Icon Library -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <link rel="stylesheet" href="inv-tax-setup.css">
+
+</head>
+
+<body id="body">
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div id="all_inv_office_insert_data_content">
+
+
+        <h1>Dynamic INV Tax <span style="color: red; font-weight: bold;">MALAYSIA</span> Data</h1>
+
+        <textarea id="dataInput" placeholder="Paste your data here"></textarea>
+
+        <!-- The TOTAL row of the invoice is worked out from this amount when it is filled -->
+        <input type="text" id="transfer_amount_input_id" inputmode="numeric" placeholder="Transfer Amount">
+
+        <button onclick="playSoundEffect('click'); deleteTextAre()">Reset</button>
+        <button onclick="playSoundEffect('click'); openInvCompImportDropdown()">Import Inv Company</button>
+
+    </div>
+
+
+
+
+
+
+
+
+    <section id="invoice_company_indo_storage_for_useing_iinv_tax_section_id" style="display: none;"></section>
+
+
+
+
+
+
+    <section id="whole_invoice_company_section_id">
+
+
+        <div id="proforma_invoice_and_logo_div_id">
+
+
+            <div class="top_left_inv_company_detials_div_class" id="top_left_inv_company_orignal_div_id">
+
+                <img src="fanadiq-logo.jpg" id="inv_comp_logo" onclick="setupLogoImagePicker()">
+
+                <p>Jl Raya Puncak KM 83,7 Tugu Selatan, Cisarua</p>
+                <p>Bogor, Jawa Barat (16750)</p>
+                <p>Tlp (0251) 8297513</p>
+                <p>Email fanadiqindonesia@gmail.com</p>
+
+            </div>
+
+
+
+
+            <div id="proforma_invoice_date_and_number_div_id">
+
+                <p style="font-weight: bolder;">INVOICE TAX MALAYSIA</p>
+
+                <p id="today_inv_company_date_p_id"></p>
+
+
+            </div>
+
+
+
+
+        </div>
+
+
+
+
+        <div id="invoice_company_guest_info_div_id">
+
+            <br>
+            <br>
+            <br>
+            <br>
+
+
+            <div class="invoice_company_guest_info_text_div">
+
+                <div class="invoice_company_guest_name_div_class">
+                    <p>GUEST BY:</p>
+                    <p>NO:</p>
+                    <p>NAME OF CLIENT:</p>
+                </div>
+
+
+                <div class="invoice_company_guest_name_div_class">
+                    <p id="current_used_company_name_p_id" class="bold_text upper_case_text"></p>
+
+                    <div class="invoice_tax_number_div_class">
+                        <p id="current_used_inv_tax_p_id" class="bold_text upper_case_text"></p>
+                        <p id="current_used_rev_number_p_id" class="bold_text"></p>
+                    </div>
+
+                    <p id="current_used_guest_name_p_id" class="bold_text"></p>
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+        <br>
+
+
+
+        <div id="main_inv_company_row_id" class="invoice_company_row_div_class">
+            <div>
+                <p id="main_inv_tax_row_column_1_id">Period</p>
+            </div>
+            <div>
+                <p id="main_inv_tax_row_column_2_id">Accommodation</p>
+            </div>
+            <div>
+                <p id="main_inv_tax_row_column_3_id">Location</p>
+            </div>
+            <div>
+                <p id="main_inv_tax_row_column_4_id">Length of stay</p>
+            </div>
+        </div>
+
+
+
+
+
+
+
+
+        <div id="invoice_company_main_table_div_id">
+
+
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <br>
+        <br>
+
+
+
+
+
+
+
+
+
+
+        <div id="payment_details_for_inv_tax" class="invoice_company_bottom_payment_info_div_class">
+
+            <p style="font-weight: bolder; margin-bottom: 35px;">BANK ACCOUNT:</p>
+
+
+            <pre style="font-weight: bolder;">A/C Name                     : PT. Fanadiq Indonesia Jaya</pre>
+            <pre style="font-weight: bolder;">Bank Name                   : MANDIRI</pre>
+            <pre style="font-weight: bolder;">Account                        : 1210010529596</pre>
+            <pre style="font-weight: bolder;">Jakarta                         : Indonesia</pre>
+            <pre style="font-weight: bolder;">Swift                            : BMRIIDJA</pre>
+            <pre style="font-weight: bolder;">TLI                               : 0215495136</pre>
+
+
+        </div>
+
+
+
+
+
+
+
+
+        <!-- Store the data here for later refrence when importing -->
+        <p id="store_supabase_current_inv_tax_rev_number_id" style="display: none;">1</p>
+
+
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Choose pdf file name box -->
+    <div id="name_pdf_file_div">
+        <input type="text" id="pdf_file_name_input_id" class="dynamic_direction_input_class" placeholder="File Name">
+        <button id="check_pdf_name_button" onclick="checkThePdfNameToDownload()">Download</button>
+    </div>
+
+
+    <div id="export_package_pdf_div_id">
+        <button onclick="openPdfDownloadBox()">Download</button>
+    </div>
+
+    <div id="import_saved_data_from_database_id">
+        <button onclick="playSoundEffect('click'); openInvTaxImportDropdown()">Import Inv Tax</button>
+    </div>
+
+    <div id="import_saved_inv_comp_from_database_id">
+        <a href="https://system-season-thailand.github.io/inv-tax-indo-vid/" target="_blank">INV
+            TAX VID</a>
+    </div>
+
+
+
+
+
+
+    <!-- Dropdown Div For Inv Tax MALAYSIA -->
+    <div id="import_supabase_inv_tax_data_names_dropdown"
+        class="searchable_names_dropdown_class google_sheet_dropdown_div_class">
+
+        <div class="search_bar_div_class">
+            <input type="text" id="import_google_sheet_data_names_search_bar_input_id" class="search_bar_input_class"
+                placeholder="Search" style="direction: ltr;">
+        </div>
+
+
+
+        <div id="all_supabase_stored_inv_tax_data_names_for_importing_data_div"
+            class="company_names_options_dropdown_class">
+            <!-- Dynamic JS Code Here -->
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Supabase JS Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Supabase Import Databse Project -->
+    <script>
+        // Wait for Supabase library to load and initialize client
+        (function () {
+            const supabaseUrl = 'https://zrunsrimyijarswjfycw.supabase.co';
+            const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpydW5zcmlteWlqYXJzd2pmeWN3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDY3MjgzOTEsImV4cCI6MjA2MjMwNDM5MX0.UdW4LiIY-t1jZlrat1VUGnW0yRE7YEzW5SHbpkE29H8'; // truncated for safety
+
+            function initSupabase() {
+                // The CDN exposes supabase library - access it from window
+                if (window.supabase && typeof window.supabase.createClient === 'function') {
+                    // Create client and store it
+                    const client = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+                    // Store client on window for backup access
+                    window.supabaseClient = client;
+
+                    // Replace window.supabase with the client (the library is no longer needed)
+                    // This makes 'supabase' available globally as the client
+                    window.supabase = client;
+                } else {
+                    // Retry if library not loaded yet
+                    setTimeout(initSupabase, 50);
+                }
+            }
+
+            // Start initialization
+            initSupabase();
+        })();
+    </script>
+
+
+
+
+    <!-- Download PDF Link -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+
+
+
+
+
+    <script src="inv-import-loading.js"></script>
+    <script src="inv-names-paged-loader.js"></script>
+    <script src="inv-comp-database.js"></script>
+    <script src="inv-tax-database.js"></script>
+    <script src="inv-tax-setup.js"></script>
+</body>
+
+</html>
