@@ -40,7 +40,7 @@ async function sendDataToSupabase() {
 
     try {
         const { data: existingRows, error: fetchError } = await supabase
-            .from('inv_tax_indo')
+            .from('inv_tax_mly')
             .select('name')
             .eq('name', formattedName);
 
@@ -59,9 +59,9 @@ async function sendDataToSupabase() {
 
 
             const { data, error } = await supabase
-                .from('inv_tax_indo')
+                .from('inv_tax_mly')
                 .update({
-                    inv_tax_indo_content: htmlContent,
+                    inv_tax_mly_content: htmlContent,
                     inv_tax_last_found_month_name: lastFoundMonthName,
                     inv_tax_user_current_date: currentUserFullDate
                 })
@@ -90,10 +90,10 @@ async function sendDataToSupabase() {
 
 
             const { data, error } = await supabase
-                .from('inv_tax_indo')
+                .from('inv_tax_mly')
                 .insert([{
                     name: formattedName,
-                    inv_tax_indo_content: htmlContent,
+                    inv_tax_mly_content: htmlContent,
                     inv_tax_last_found_month_name: lastFoundMonthName,
                     inv_tax_user_current_date: currentUserFullDate
                 }])
@@ -126,8 +126,8 @@ let allFetchedData = [];
 
 /* The newest names show up right away, the older ones keep loading in the background */
 const invTaxNamesLoader = createInvNamesLoader({
-    tableName: 'inv_tax_indo',
-    contentColumn: 'inv_tax_indo_content',
+    tableName: 'inv_tax_mly',
+    contentColumn: 'inv_tax_mly_content',
     orderColumn: 'inv_tax_user_current_date',
     containerId: 'all_supabase_stored_inv_tax_data_names_for_importing_data_div',
     namesStore: allFetchedData,

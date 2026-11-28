@@ -162,8 +162,8 @@ const cleanInvoiceNameSearchText = (searchText) => searchText.replace(/^\d{2}__/
 
 
 const createInvNamesLoader = ({
-    tableName,                          // 'inv_tax_indo'
-    contentColumn,                      // 'inv_tax_indo_content'
+    tableName,                          // 'inv_tax_mly'
+    contentColumn,                      // 'inv_tax_mly_content'
     orderColumn,                        // 'inv_tax_user_current_date' (newest first)
     containerId,                        // Where the <h3> names are appended
     namesStore,                         // The array every loaded name is pushed into
